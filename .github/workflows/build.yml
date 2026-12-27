@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o movie-app.zip
+      - run: |
+          ls -la
+          for f in *.zip; do unzip -o "$f"; done
       - env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
         run: sed -i "s/PUT_YOUR_TMDB_KEY/$TMDB_KEY/" app/src/main/java/com/example/movies/Movies.kt
